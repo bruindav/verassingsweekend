@@ -603,6 +603,12 @@
   }
 
 </style>
+<script>
+      // Service worker registreren — nodig zodat Android de app als echte app installeert (geen caching, zie sw.js).
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+      }
+    </script>
 </head>
 <body>
 
